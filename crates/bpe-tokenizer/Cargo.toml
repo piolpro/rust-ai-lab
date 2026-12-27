@@ -1,0 +1,10 @@
+[package]
+name = "bpe-tokenizer"
+description = "Minimal byte-level BPE tokenizer with training, encode, decode, and vocab export."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
