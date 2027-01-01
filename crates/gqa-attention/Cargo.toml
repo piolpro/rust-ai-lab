@@ -1,0 +1,10 @@
+[package]
+name = "gqa-attention"
+description = "Scaled dot-product attention with causal masking, multi-head, multi-query, and grouped-query (GQA) head sharing."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]

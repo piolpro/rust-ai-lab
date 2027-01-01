@@ -7,9 +7,21 @@ name = "bpe-tokenizer"
 version = "0.1.0"
 
 [[package]]
+name = "gqa-attention"
+version = "0.1.0"
+
+[[package]]
 name = "hnsw-lite"
 version = "0.1.0"
 
 [[package]]
 name = "kv-quant"
+version = "0.1.0"
+
+[[package]]
+name = "llm-sampling"
+version = "0.1.0"
+
+[[package]]
+name = "rope-embeddings"
 version = "0.1.0"

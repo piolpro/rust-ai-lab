@@ -1,0 +1,10 @@
+[package]
+name = "llm-sampling"
+description = "LLM token sampling with temperature, top-k, top-p, and min-p filtering using a deterministic seeded RNG."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]

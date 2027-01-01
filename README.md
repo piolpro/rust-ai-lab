@@ -11,6 +11,9 @@ Each day adds three small, dependency-free crates under [`crates/`](crates/). Ev
 | `bpe-tokenizer` | Tokenization | Minimal byte-level BPE tokenizer with deterministic training, `encode`, `decode`, and vocabulary export. | [`crates/bpe-tokenizer`](crates/bpe-tokenizer) |
 | `hnsw-lite` | Vector search | Cosine and dot-product nearest-neighbour search: exact flat scan plus a navigable small-world graph for approximate search. | [`crates/hnsw-lite`](crates/hnsw-lite) |
 | `kv-quant` | Quantization | Symmetric group-wise Int8/Int4 quantization and dequantization for LLM KV-cache tensors, with Int4 packing and MSE / max-error metrics. | [`crates/kv-quant`](crates/kv-quant) |
+| `llm-sampling` | Decoding | Reproducible LLM token sampling: temperature, top-k, top-p (nucleus), and min-p filtering with a seeded SplitMix64 RNG and greedy fallback. | [`crates/llm-sampling`](crates/llm-sampling) |
+| `rope-embeddings` | Positional encoding | Rotary position embeddings (RoPE) with interleaved (RoFormer) and half-split (GPT-NeoX / LLaMA) pair layouts and precomputed cos/sin tables. | [`crates/rope-embeddings`](crates/rope-embeddings) |
+| `gqa-attention` | Attention | Scaled dot-product attention with causal and sliding-window masks, supporting MHA, MQA, and grouped-query attention (GQA), plus KV-head expansion and KV-cache sizing. | [`crates/gqa-attention`](crates/gqa-attention) |
 
 ## Quickstart
 
@@ -36,6 +39,13 @@ cargo test -p bpe-tokenizer
 - Added `hnsw-lite`: exact flat index and graph-based approximate nearest-neighbour index for cosine and dot product.
 - Added `kv-quant`: group-wise symmetric Int8/Int4 quantization, Int4 nibble packing, and reconstruction error metrics.
 - Added GitHub Actions CI for `cargo test --workspace` and `cargo clippy --workspace --all-targets -- -D warnings`.
+
+### Day 2 — 2027-01-01
+
+- Added `llm-sampling`: temperature, top-k, top-p, and min-p filtering with deterministic seeded sampling.
+- Added `rope-embeddings`: rotary position embeddings with interleaved and half-split layouts.
+- Added `gqa-attention`: causal / sliding-window scaled dot-product attention for MHA, MQA, and GQA head layouts.
+- Maintenance: fixed a new `clippy::manual_is_multiple_of` lint, committed the updated `Cargo.lock`, and re-verified `cargo test --workspace` and `cargo clippy --workspace --all-targets -- -D warnings` with zero warnings.
 
 ## License
 
