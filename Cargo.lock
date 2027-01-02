@@ -3,6 +3,10 @@
 version = 4
 
 [[package]]
+name = "adamw-cosine"
+version = "0.1.0"
+
+[[package]]
 name = "bpe-tokenizer"
 version = "0.1.0"
 
@@ -20,6 +24,14 @@ version = "0.1.0"
 
 [[package]]
 name = "llm-sampling"
+version = "0.1.0"
+
+[[package]]
+name = "lora-adapter"
+version = "0.1.0"
+
+[[package]]
+name = "rmsnorm-swiglu"
 version = "0.1.0"
 
 [[package]]

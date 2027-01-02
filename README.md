@@ -14,6 +14,9 @@ Each day adds three small, dependency-free crates under [`crates/`](crates/). Ev
 | `llm-sampling` | Decoding | Reproducible LLM token sampling: temperature, top-k, top-p (nucleus), and min-p filtering with a seeded SplitMix64 RNG and greedy fallback. | [`crates/llm-sampling`](crates/llm-sampling) |
 | `rope-embeddings` | Positional encoding | Rotary position embeddings (RoPE) with interleaved (RoFormer) and half-split (GPT-NeoX / LLaMA) pair layouts and precomputed cos/sin tables. | [`crates/rope-embeddings`](crates/rope-embeddings) |
 | `gqa-attention` | Attention | Scaled dot-product attention with causal and sliding-window masks, supporting MHA, MQA, and grouped-query attention (GQA), plus KV-head expansion and KV-cache sizing. | [`crates/gqa-attention`](crates/gqa-attention) |
+| `rmsnorm-swiglu` | Transformer layers | RMS normalization and SwiGLU feed-forward networks with batched forward and backward passes. | [`crates/rmsnorm-swiglu`](crates/rmsnorm-swiglu) |
+| `lora-adapter` | Fine-tuning | Low-rank adapters for frozen linear layers, with standard and rank-stabilized scaling, adapter gradients, and reversible weight merging. | [`crates/lora-adapter`](crates/lora-adapter) |
+| `adamw-cosine` | Optimization | AdamW optimizer with AMSGrad, selective weight decay, global gradient clipping, and linear warmup followed by cosine learning-rate decay. | [`crates/adamw-cosine`](crates/adamw-cosine) |
 
 ## Quickstart
 
@@ -46,6 +49,13 @@ cargo test -p bpe-tokenizer
 - Added `rope-embeddings`: rotary position embeddings with interleaved and half-split layouts.
 - Added `gqa-attention`: causal / sliding-window scaled dot-product attention for MHA, MQA, and GQA head layouts.
 - Maintenance: fixed a new `clippy::manual_is_multiple_of` lint, committed the updated `Cargo.lock`, and re-verified `cargo test --workspace` and `cargo clippy --workspace --all-targets -- -D warnings` with zero warnings.
+
+### Day 3 — 2027-01-02
+
+- Added `rmsnorm-swiglu`: RMSNorm and SwiGLU layers with forward and backward passes.
+- Added `lora-adapter`: trainable low-rank linear adapters with reversible inference-time merging.
+- Added `adamw-cosine`: AdamW, gradient-norm clipping, and warmup/cosine learning-rate scheduling.
+- Maintenance: made `rope-embeddings` return an error instead of overflowing when sequence positions exceed `usize`, leaving the input unchanged, and added a regression test.
 
 ## License
 

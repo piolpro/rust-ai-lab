@@ -1,0 +1,10 @@
+[package]
+name = "rmsnorm-swiglu"
+description = "RMS normalization and SwiGLU feed-forward layers with forward and backward passes."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]

@@ -35,6 +35,8 @@ pub enum RopeError {
         /// Actual length.
         len: usize,
     },
+    /// A sequence position exceeds the range of `usize`.
+    PositionOverflow,
     /// The buffer length does not match `seq_len * num_heads * head_dim`.
     BufferShape {
         /// Expected length.
@@ -52,6 +54,7 @@ impl fmt::Display for RopeError {
             RopeError::LengthMismatch { head_dim, len } => {
                 write!(f, "length {len} is not a multiple of head dim {head_dim}")
             }
+            RopeError::PositionOverflow => write!(f, "sequence position overflows usize"),
             RopeError::BufferShape { expected, len } => {
                 write!(f, "buffer length {len} does not match expected {expected}")
             }
@@ -169,6 +172,14 @@ impl Rope {
         Ok(())
     }
 
+    /// Validates that every position in a sequence is representable before mutating data.
+    fn check_positions(count: usize, start_pos: usize) -> Result<(), RopeError> {
+        if count > 0 && start_pos.checked_add(count - 1).is_none() {
+            return Err(RopeError::PositionOverflow);
+        }
+        Ok(())
+    }
+
     /// Applies RoPE to a flat buffer of consecutive head vectors, where vector
     /// `t` is rotated by position `start_pos + t`.
     pub fn apply_sequence(&self, x: &mut [f32], start_pos: usize) -> Result<(), RopeError> {
@@ -178,6 +189,7 @@ impl Rope {
                 len: x.len(),
             });
         }
+        Self::check_positions(x.len() / self.dim, start_pos)?;
         for (t, chunk) in x.chunks_exact_mut(self.dim).enumerate() {
             self.rotate(chunk, start_pos + t, 1.0)?;
         }
@@ -205,6 +217,9 @@ impl Rope {
                 expected,
                 len: x.len(),
             });
+        }
+        if num_heads > 0 {
+            Self::check_positions(seq_len, start_pos)?;
         }
         for t in 0..seq_len {
             for h in 0..num_heads {
@@ -426,5 +441,25 @@ mod tests {
         assert!((wrap_angle(-0.5) + 0.5).abs() < 1e-6);
         let w = wrap_angle(10.0);
         assert!(w > -PI && w <= PI);
+    }
+    #[test]
+    fn position_overflow_is_rejected_without_changing_input() {
+        let r = Rope::new(2, Pairing::Interleaved).unwrap();
+        let original = vec![1.0, 0.0, 0.5, 0.5];
+        let mut x = original.clone();
+        assert_eq!(
+            r.apply_sequence(&mut x, usize::MAX),
+            Err(RopeError::PositionOverflow)
+        );
+        assert_eq!(x, original);
+        assert_eq!(
+            r.apply_heads(&mut x, 2, 1, usize::MAX),
+            Err(RopeError::PositionOverflow)
+        );
+        assert_eq!(x, original);
+        assert!(r.apply_sequence(&mut x, usize::MAX - 1).is_ok());
+        assert!(r.apply_sequence(&mut original.clone()[..2], usize::MAX).is_ok());
+        assert!(r.apply_sequence(&mut [], usize::MAX).is_ok());
+        assert!(r.apply_heads(&mut [], 2, 0, usize::MAX).is_ok());
     }
 }

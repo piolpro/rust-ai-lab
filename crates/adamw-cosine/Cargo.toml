@@ -1,0 +1,10 @@
+[package]
+name = "adamw-cosine"
+description = "AdamW optimizer with gradient clipping, linear warmup, and cosine learning-rate decay."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
